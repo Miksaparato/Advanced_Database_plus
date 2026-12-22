@@ -1,0 +1,23 @@
+# 单机演示部署：API + 静态页面同进程（FastAPI 直接托管 Vue 静态文件）。
+# 启动：cd deploy && docker compose up -d --build
+# 演示状态持久化在 stone_state 卷；清空状态用 docker compose down -v。
+services:
+  stone-api:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    image: stone-review-api:1.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      STONE_DATA_MODE: ${STONE_DATA_MODE:-json}
+      STONE_STATE_FILE: /var/lib/stone/state.json
+      STONE_FIXTURE_PATH: /app/backend/fixtures/demo_db.json
+      STONE_CONFIG_DIR: /app/config
+      STONE_CORS_ORIGINS: ${STONE_CORS_ORIGINS:-}
+    volumes:
+      - stone_state:/var/lib/stone
+    restart: unless-stopped
+
+volumes:
+  stone_state:

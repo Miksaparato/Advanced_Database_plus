@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+
+# Node / frontend tooling (the shipped frontend is build-free)
+node_modules/
+.vite/
+
+# Local runtime, generated data and logs
+build/
+dist/
+spark/output/
+spark/warehouse/
+spark/metastore_db/
+spark/derby.log
+runtime/
+logs/
+*.log
+.env
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

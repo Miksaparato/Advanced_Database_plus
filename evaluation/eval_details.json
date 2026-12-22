@@ -1,0 +1,463 @@
+{
+  "summary": {
+    "n": 200,
+    "v1_sentiment_accuracy": 1.0,
+    "v1_sentiment_macro_f1": 1.0,
+    "v1_sentiment_confusion": {
+      "neg->neg": 156,
+      "pos->pos": 22,
+      "neutral->neutral": 22
+    },
+    "baseline_sentiment_accuracy": 0.77,
+    "baseline_sentiment_macro_f1": 0.7110385701934998,
+    "baseline_sentiment_confusion": {
+      "neg->neg": 120,
+      "neg->neutral": 35,
+      "neg->pos": 1,
+      "pos->pos": 16,
+      "pos->neutral": 2,
+      "pos->neg": 4,
+      "neutral->neutral": 18,
+      "neutral->neg": 4
+    },
+    "v1_pain_exact_accuracy": 0.95,
+    "v1_pain_micro": {
+      "precision": 1.0,
+      "recall": 0.934640522875817,
+      "f1": 0.9662162162162162,
+      "tp": 143,
+      "fp": 0,
+      "fn": 10
+    },
+    "v1_pain_per_code": {
+      "BASESTATION_LEAK": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "OBSTACLE_FAIL": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "HAIR_TANGLE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "CLEAN_WEAK": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "NOISE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "NAV_ISSUE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "AFTERSALE_DISPUTE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WARRANTY_DENY": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "REPAIR_COST": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "QUALITY_FAULT": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "PRICE_BACKSTAB": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "OTHER": {
+        "support": 10,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "baseline_pain_exact_accuracy": 0.865,
+    "baseline_pain_micro": {
+      "precision": 0.8773006134969326,
+      "recall": 0.934640522875817,
+      "f1": 0.9050632911392406,
+      "tp": 143,
+      "fp": 20,
+      "fn": 10
+    },
+    "baseline_pain_per_code": {
+      "BASESTATION_LEAK": {
+        "support": 13,
+        "tp": 13,
+        "fp": 5,
+        "fn": 0,
+        "precision": 0.7222222222222222,
+        "recall": 1.0,
+        "f1": 0.8387096774193548
+      },
+      "OBSTACLE_FAIL": {
+        "support": 13,
+        "tp": 13,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286
+      },
+      "HAIR_TANGLE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.8125,
+        "recall": 1.0,
+        "f1": 0.896551724137931
+      },
+      "CLEAN_WEAK": {
+        "support": 13,
+        "tp": 13,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286
+      },
+      "NOISE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 4,
+        "fn": 0,
+        "precision": 0.7647058823529411,
+        "recall": 1.0,
+        "f1": 0.8666666666666666
+      },
+      "NAV_ISSUE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1": 0.962962962962963
+      },
+      "AFTERSALE_DISPUTE": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "WARRANTY_DENY": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "REPAIR_COST": {
+        "support": 13,
+        "tp": 13,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "QUALITY_FAULT": {
+        "support": 13,
+        "tp": 13,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.8666666666666667,
+        "recall": 1.0,
+        "f1": 0.9285714285714286
+      },
+      "PRICE_BACKSTAB": {
+        "support": 13,
+        "tp": 13,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1": 0.962962962962963
+      },
+      "OTHER": {
+        "support": 10,
+        "tp": 0,
+        "fp": 0,
+        "fn": 10,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "ad": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0
+    },
+    "ad_type_accuracy_on_gold_ad": 1.0
+  },
+  "errors": [
+    {
+      "id": "EVAL-0144",
+      "text": "这次购物体验非常糟糕，感觉很失望",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.91,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0145",
+      "text": "真的很后悔买了，完全不值得",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.88,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0146",
+      "text": "整体表现一般，没有宣传的那么好，有点失望",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.664,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0147",
+      "text": "买回来有点失望，不推荐大家购买",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.814,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0148",
+      "text": "体验感很差，真的很无语",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.88,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0149",
+      "text": "感觉被忽悠了，完全不值这个价",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.85,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0150",
+      "text": "产品没有达到预期，挺失望的",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.73,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0151",
+      "text": "用了几天感觉一般，不太推荐",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "pos",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.638,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0152",
+      "text": "这次购买体验不好，有点后悔",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neg",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.814,
+      "evidence": "[]"
+    },
+    {
+      "id": "EVAL-0153",
+      "text": "总体感觉很糟糕，不推荐购买",
+      "group": "pain:OTHER",
+      "gold_sentiment": "neg",
+      "pred_sentiment": "neg",
+      "base_sentiment": "neutral",
+      "gold_pain": [
+        "OTHER"
+      ],
+      "pred_pain": [],
+      "base_pain": [],
+      "gold_is_ad": false,
+      "pred_is_ad": false,
+      "pred_ad_type": null,
+      "gold_ad_type": null,
+      "conf": 0.88,
+      "evidence": "[]"
+    }
+  ]
+}
