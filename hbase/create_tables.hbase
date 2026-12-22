@@ -1,0 +1,40 @@
+# 成员A · A-2 建表 + 预分区（修正开发文档 5.5 的 3 处笔误，见 docs/HANDOFF_MEMBER_A.md §5.1）
+# 执行：hbase shell create_tables.hbase
+#
+# 修正点：
+# 1) SPLITS 必须作为独立表属性参数，不能写在列族描述里（文档原样会报语法错）。
+# 2) t_pain_index（pain_code|salt|...）、t_review_queue（batch|rpid）的 RowKey 不以 salt 开头，
+#    不能套用 ['01|'..'0f|'] 的 salt 预分区；v1 数据量小，不预分区。
+# 3) t_agg / t_bv_meta 单行低频，不预分区；cf 配 SNAPPY + BLOOMFILTER ROW + VERSIONS 1。
+
+create_namespace 'ns_stone'
+
+# ---- t_comment：评论主表（cf_b 原文 + cf_a AI 回写，VERSIONS=3 兜底同批重跑）----
+create 'ns_stone:t_comment',
+  {NAME => 'b', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1},
+  {NAME => 'a', COMPRESSION => 'SNAPPY', VERSIONS => 3},
+  SPLITS => ['01|','02|','03|','04|','05|','06|','07|','08|','09|','0a|','0b|','0c|','0d|','0e|','0f|']
+
+# ---- t_dm：弹幕（cf_d 原文 + cf_a AI 回写；salt 16 分区）----
+create 'ns_stone:t_dm',
+  {NAME => 'd', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1},
+  {NAME => 'a', COMPRESSION => 'SNAPPY', VERSIONS => 3},
+  SPLITS => ['01|','02|','03|','04|','05|','06|','07|','08|','09|','0a|','0b|','0c|','0d|','0e|','0f|']
+
+# ---- t_pain_index：痛点证据索引（RowKey 以 pain_code 开头，不按 salt 分区）----
+create 'ns_stone:t_pain_index',
+  {NAME => 'i', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1}
+
+# ---- t_review_queue：人工复核队列（RowKey = batch|rpid，不按 salt 分区）----
+create 'ns_stone:t_review_queue',
+  {NAME => 'q', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1}
+
+# ---- t_bv_meta / t_agg：单行低频，不预分区 ----
+create 'ns_stone:t_bv_meta',
+  {NAME => 'v', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1}
+
+create 'ns_stone:t_agg',
+  {NAME => 'g', COMPRESSION => 'SNAPPY', BLOOMFILTER => 'ROW', VERSIONS => 1}
+
+# 校验：期望 t_comment / t_dm 各 16 个 region
+list 'ns_stone:t_comment'

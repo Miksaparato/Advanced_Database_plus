@@ -17,11 +17,13 @@ node_modules/
 # Local runtime, generated data and logs
 build/
 dist/
+target/
 spark/output/
 spark/warehouse/
 spark/metastore_db/
 spark/derby.log
 runtime/
+raw/
 logs/
 *.log
 .env

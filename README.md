@@ -17,7 +17,7 @@
 | 7 个 REST 接口 + 统一脱敏 | C | [`backend/`](backend/app/main.py) + [`docs/API.md`](docs/API.md) | 完成（demo/JSON fixture 模式）；HBase 适配器待 A |
 | P1 研判页 / P2 机型对比 / P3 避坑指南 / P4 后台 | C | [`frontend/`](frontend/index.html) | 完成，Vue3 免构建，浏览器自检通过 |
 | 部署 + 合规自检 | C | [`deploy/`](deploy/docker-compose.yml) + [`scripts/compliance_check.py`](scripts/compliance_check.py) | compose/Dockerfile 已交付；本机 Docker daemon 未起，容器未实跑 |
-| HBase 建表/落库/读取、真实采集、触发消费 | A | [`docs/HANDOFF_MEMBER_A.md`](docs/HANDOFF_MEMBER_A.md) | **待补**（骨架 [`hbase_repo.py`](backend/app/repositories/hbase_repo.py) + TODO） |
+| HBase 建表/落库/读取、真实采集、触发消费 | A | [`docs/HANDOFF_MEMBER_A.md`](docs/HANDOFF_MEMBER_A.md) | 已交付：采集 [`crawler/`](crawler/) + HBase 仓储 [`hbase_repo.py`](backend/app/repositories/hbase_repo.py) + 建表 [`hbase/`](hbase/) + SDK [`hbase-sdk/`](hbase-sdk/) |
 
 **没有 A 也能完整演示**：默认模式读取 [`backend/fixtures/demo_db.json`](backend/fixtures/demo_db.json)（由虚构样例经同一套规则生成）。等 A 的真实样例/HBase 到位后不用改页面/服务层。
 
@@ -98,6 +98,9 @@ config/                 pain_dict.txt（共享词表 v1.1）、guide.json、mach
 stone_core/             B/C 共用纯规则内核（文本/词表/情感/标签/软广/水军/风险/RowKey/Put 计划）
 spark/                  B 的 4 个 Spark job、公共模块、本地参考管线、README
 sample_data/            合成虚构 raw（comment/danmaku/bv_meta 两批），不是真实数据
+crawler/                成员A：真实采集（wbi/评论/楼中楼/弹幕 → raw JSONL，脱敏/频控/风控）
+hbase/                  成员A：建表 + 预分区（create_tables.hbase）
+hbase-sdk/              成员A：Java hbase-sdk（RowKey/salt 与 stone_core 对齐 + 压测 BenchWrite）
 backend/app/            C：FastAPI、服务、脱敏、仓储接口/JsonRepository/HbaseRepository 骨架
 backend/fixtures/       demo_db.json（由 local_pipeline 生成的后端快照）
 backend/tests/          API 集成测试
@@ -105,6 +108,8 @@ frontend/               C：Vue3 免构建页面 + vendored Vue
 scripts/                build_sample_data/build_eval_set/compliance_check
 evaluation/             合成 200 评估集、工作表、指南、评估脚本、调优报告
 tests/core/             B 规则单测
+tests/crawler/          成员A：wbi/弹幕/schema 采集自测
+tests/hbase_repo/       成员A：HbaseRepository（内存客户端）单测
 doc/                    组长原始项目开发文档 v1.1（未改）
 docs/                   交接/契约/API/部署/合规报告
 deploy/                 docker-compose + env 示例
